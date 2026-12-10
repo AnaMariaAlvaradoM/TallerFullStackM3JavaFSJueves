@@ -1,0 +1,65 @@
+:host {
+    display: block;
+    max-width: 1000px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espacio-sm);
+    margin-bottom: var(--espacio-md);
+}
+
+.indicador {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espacio-sm) var(--espacio-md);
+}
+
+.etiqueta {
+    color: var(--texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.numero {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-xl);
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--espacio-md);
+}
+
+.bloque {
+    padding: var(--espacio-md);
+}
+
+.titulo-bloque {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    margin-bottom: var(--espacio-sm);
+}
+
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-xs);
+    list-style: none;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-sm);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.detalle {
+    display: block;
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
+}

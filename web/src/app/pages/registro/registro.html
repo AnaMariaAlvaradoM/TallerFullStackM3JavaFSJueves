@@ -1,0 +1,51 @@
+<main class="registro">
+    <form class="tarjeta formulario" (submit)="registrar($event)" novalidate>
+      <div class="marca">
+        <img src="favicon.svg" alt="" width="44" height="44">
+        <span>Llave Maestra <small>Taller</small></span>
+      </div>
+  
+      <div>
+        <h1 class="titulo-pagina">Crea tu cuenta</h1>
+        <p class="subtitulo">Regístrate para alquilar herramientas.</p>
+      </div>
+  
+      @if (errores().length > 0) {
+        <ul class="alerta alerta-error" role="alert" data-testid="errores-registro">
+          @for (e of errores(); track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      }
+  
+      @if (error()) {
+        <p class="alerta alerta-error" role="alert" data-testid="error-registro">{{ error() }}</p>
+      }
+  
+      <label class="campo">
+        <span>Nombre</span>
+        <input name="nombre" type="text" autocomplete="name">
+      </label>
+  
+      <label class="campo">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="username">
+      </label>
+  
+      <label class="campo">
+        <span>Contraseña</span>
+        <input name="password" type="password" autocomplete="new-password">
+      </label>
+  
+      <label class="campo">
+        <span>Confirma la contraseña</span>
+        <input name="confirmacion" type="password" autocomplete="new-password">
+      </label>
+  
+      <button type="submit" class="btn btn-acento btn-bloque" [disabled]="cargando()">
+        {{ cargando() ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+  
+      <p class="pie">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    </form>
+  </main>

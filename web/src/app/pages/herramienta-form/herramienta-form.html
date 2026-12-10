@@ -1,0 +1,54 @@
+<a routerLink="/herramientas" class="volver">← Volver a herramientas</a>
+
+<form class="tarjeta formulario" (submit)="guardar($event)" novalidate>
+  <h1 class="titulo-pagina">{{ id() ? 'Editar herramienta' : 'Nueva herramienta' }}</h1>
+
+  @if (error()) {
+    <p class="alerta alerta-error" role="alert" data-testid="error-herramienta">{{ error() }}</p>
+  }
+
+  @if (!id() || herramienta(); as h) {
+    <label class="campo">
+      <span>Nombre</span>
+      <input name="nombre" type="text" maxlength="80" [value]="herramienta()?.nombre ?? ''">
+    </label>
+
+    <label class="campo">
+      <span>Categoría</span>
+      <select name="categoria">
+        @for (c of categorias; track c[0]) {
+          <option [value]="c[0]" [selected]="herramienta()?.categoria === c[0]">{{ c[1] }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="fila">
+      <label class="campo">
+        <span>Precio por día</span>
+        <input name="precioDia" type="number" min="1000" [value]="herramienta()?.precioDia ?? ''">
+      </label>
+      <label class="campo">
+        <span>Depósito</span>
+        <input name="deposito" type="number" min="0" [value]="herramienta()?.deposito ?? ''">
+      </label>
+      <label class="campo">
+        <span>Unidades</span>
+        <input name="unidades" type="number" min="1" max="50" [value]="herramienta()?.unidades ?? ''">
+      </label>
+    </div>
+
+    <label class="campo">
+      <span>Descripción (opcional)</span>
+      <input name="descripcion" type="text" maxlength="300" [value]="herramienta()?.descripcion ?? ''">
+    </label>
+
+    <label class="campo">
+      <span>URL de la imagen (opcional)</span>
+      <input name="imagenUrl" type="text" maxlength="300" [value]="herramienta()?.imagenUrl ?? ''">
+    </label>
+
+    <button type="submit" class="btn btn-acento btn-bloque" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando...' : 'Guardar' }}
+    </button>
+  }
+</form>

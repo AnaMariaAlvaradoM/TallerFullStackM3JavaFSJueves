@@ -1,0 +1,63 @@
+<header class="encabezado-pagina">
+    <div>
+      <h1 class="titulo-pagina">Mis alquileres</h1>
+      <p class="subtitulo">Tus herramientas alquiladas y las que ya pasaron</p>
+    </div>
+    <a routerLink="/herramientas" class="btn btn-acento">Alquilar otra herramienta</a>
+  </header>
+  
+  @if (error()) {
+    <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+  }
+  
+  @if (cargando()) {
+    <div class="esqueleto lista-esqueleto"></div>
+  } @else {
+    <ul class="lista">
+      @for (a of alquileres(); track a.id) {
+        <li class="tarjeta alquiler" data-testid="alquiler"
+            [class.cancelado]="a.estado === 'CANCELADO'">
+          <div class="principal">
+            <h2 class="nombre">{{ a.herramientaNombre }}</h2>
+            <p class="cuando">
+              {{ fechaCorta(a.fechaInicio) }} – {{ fechaCorta(a.fechaFin) }}
+              · {{ a.dias }} {{ a.dias === 1 ? 'día' : 'días' }}
+            </p>
+            <p class="deposito">Depósito {{ pesos(a.deposito) }}</p>
+          </div>
+  
+          <strong class="valor">{{ pesos(a.valorTotal) }}</strong>
+  
+          <span class="chip estado" data-testid="estado-alquiler"
+                [class.chip-naranja]="a.estado === 'RESERVADO'"
+                [class.chip-acero]="a.estado === 'ENTREGADO'"
+                [class.chip-exito]="a.estado === 'DEVUELTO'"
+                [class.chip-neutro]="a.estado === 'CANCELADO'">
+            {{ a.estado }}
+          </span>
+  
+          <div class="acciones">
+            @if (sePuedeCancelar(a)) {
+              @if (porConfirmar() === a.id) {
+                <span class="pregunta">¿Cancelar este alquiler?</span>
+                <button type="button" class="btn btn-peligro btn-sm" data-testid="confirmar-cancelacion"
+                        (click)="confirmarCancelacion(a)">
+                  Sí, cancelar
+                </button>
+                <button type="button" class="btn btn-secundario btn-sm" (click)="porConfirmar.set(null)">No</button>
+              } @else {
+                <button type="button" class="btn btn-secundario btn-sm" data-testid="boton-cancelar"
+                        (click)="porConfirmar.set(a.id)">
+                  Cancelar
+                </button>
+              }
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="estado-vacio" data-testid="sin-alquileres">
+          Todavía no tienes alquileres. Escoge una herramienta para empezar.
+        </li>
+      }
+    </ul>
+  }

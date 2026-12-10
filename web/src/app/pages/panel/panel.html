@@ -1,0 +1,59 @@
+<header class="encabezado-pagina">
+    <div>
+        <h1 class="titulo-pagina">Panel</h1>
+        <p class="subtitulo">Cómo va el negocio este mes</p>
+    </div>
+</header>
+
+@if (error()) {
+<p class="alerta alerta-error" role="alert">{{ error() }}</p>
+}
+
+@if (resumen(); as r) {
+<section class="indicadores" aria-label="Resumen del mes">
+    <article class="tarjeta indicador">
+        <span class="etiqueta">Facturado este mes</span>
+        <strong class="numero" data-testid="ingresos-mes">{{ pesos(r.ingresosMes) }}</strong>
+    </article>
+    <article class="tarjeta indicador">
+        <span class="etiqueta">Alquileres activos</span>
+        <strong class="numero" data-testid="alquileres-activos">{{ r.alquileresActivos }}</strong>
+    </article>
+    <article class="tarjeta indicador">
+        <span class="etiqueta">Vencidos</span>
+        <strong class="numero">{{ r.vencidos.length }}</strong>
+    </article>
+</section>
+
+<div class="columnas">
+    <section class="tarjeta bloque">
+        <h2 class="titulo-bloque">Vencidos</h2>
+        <ul class="lista">
+            @for (v of r.vencidos; track v.id) {
+            <li class="fila" data-testid="vencido">
+                <div>
+                    <strong>{{ v.herramientaNombre }}</strong>
+                    <span class="detalle">{{ v.clienteNombre }}</span>
+                </div>
+                <span class="chip chip-peligro">Debía el {{ fechaCorta(v.fechaFin) }}</span>
+            </li>
+            } @empty {
+            <li class="estado-vacio" data-testid="sin-vencidos">No hay alquileres vencidos.</li>
+            }
+        </ul>
+    </section>
+
+    <section class="tarjeta bloque">
+        <h2 class="titulo-bloque">Más alquiladas</h2>
+        <ol class="lista">
+            @for (m of r.masAlquiladas; track m.herramienta) {
+            <li class="fila" data-testid="mas-alquilada">
+                <strong>{{ m.herramienta }}</strong>
+                <span class="chip chip-naranja">{{ m.alquileres }} {{ m.alquileres === 1 ? 'alquiler' : 'alquileres'
+                    }}</span>
+            </li>
+            }
+        </ol>
+    </section>
+</div>
+}

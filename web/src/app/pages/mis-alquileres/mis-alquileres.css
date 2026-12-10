@@ -1,0 +1,71 @@
+:host {
+    display: block;
+    max-width: 960px;
+  }
+  
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-sm);
+    list-style: none;
+  }
+  
+  .alquiler {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: var(--espacio-md);
+    padding: var(--espacio-sm) var(--espacio-md);
+  }
+  
+  .alquiler.cancelado {
+    opacity: 0.65;
+  }
+  
+  .nombre {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+  }
+  
+  .cuando {
+    color: var(--texto-suave);
+    font-size: var(--texto-sm);
+  }
+  
+  .deposito {
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
+  }
+  
+  .valor {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+  }
+  
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-xs);
+    min-width: 90px;
+    justify-content: flex-end;
+  }
+  
+  .pregunta {
+    font-size: var(--texto-sm);
+    font-weight: 700;
+  }
+  
+  .lista-esqueleto {
+    height: 240px;
+  }
+  
+  @media (max-width: 700px) {
+    .alquiler {
+      grid-template-columns: 1fr;
+      gap: var(--espacio-xs);
+    }
+  
+    .acciones {
+      justify-content: flex-start;
+    }
+  }
