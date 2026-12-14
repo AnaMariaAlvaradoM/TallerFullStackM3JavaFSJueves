@@ -130,7 +130,6 @@ public class AlquilerServiceImpl implements AlquilerService {
                 .toList();
     }
 
-    @Override
     @Transactional(readOnly = true)
     public List<AlquilerResponse> listarTodos(EstadoAlquiler estado) {
         List<Alquiler> lista = estado == null

@@ -2,7 +2,6 @@ package com.devsenior.llavemaestra.service;
 
 import com.devsenior.llavemaestra.dto.AlquilerResponse;
 import com.devsenior.llavemaestra.dto.CrearAlquilerRequest;
-import com.devsenior.llavemaestra.model.EstadoAlquiler;
 import org.springframework.security.core.Authentication;
 
 import java.util.List;
