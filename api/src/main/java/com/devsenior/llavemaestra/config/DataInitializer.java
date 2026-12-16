@@ -22,18 +22,18 @@ import java.util.HashMap;
 public class DataInitializer implements CommandLineRunner {
 
     private static final Map<String, String> IMAGENES_LOCALES = new HashMap<>() {{
-        put("Taladro percutor", "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&h=600&fit=crop");
-        put("Pulidora angular", "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&h=600&fit=crop");
-        put("Mezcladora de concreto", "https://images.unsplash.com/photo-1584565776263-62d5f1e7e1c4?w=800&h=600&fit=crop");
-        put("Andamio tubular", "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&h=600&fit=crop");
-        put("Guadañadora", "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=600&fit=crop");
-        put("Nivel láser", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800&h=600&fit=crop");
-        put("Compresor de aire", "https://images.unsplash.com/photo-1627236375304-99d27729496e?w=800&h=600&fit=crop");
-        put("Sierra circular", "https://images.unsplash.com/photo-1572981771663-397e92d4f7b8?w=800&h=600&fit=crop");
-        put("Bomba de agua", "https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=800&h=600&fit=crop");
-        put("Carretilla", "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=600&fit=crop");
-        put("Manguera de jardín", "https://images.unsplash.com/photo-1596666415685-3161e35e23c5?w=800&h=600&fit=crop");
-        put("Lijadora orbital", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&h=600&fit=crop");
+        put("Taladro percutor", "https://cdn.pixabay.com/photo/2015/11/13/10/43/drilling-machine-1038546_1280.jpg");
+        put("Pulidora angular", "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/AngleGrinder.jpg/1280px-AngleGrinder.jpg");
+        put("Mezcladora de concreto", "https://images.pexels.com/photos/2333694/orange-cement-mixer.jpg");
+        put("Andamio tubular", "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Trubkov%C3%A9_le%C5%A1enie.jpg/1280px-Trubkov%C3%A9_le%C5%A1enie.jpg");
+        put("Guadañadora", "https://images.pexels.com/photos/6014520/man-using-grass-cutter.jpg");
+        put("Nivel láser", "https://cdn.pixabay.com/photo/2015/07/23/10/18/measuring-device-855686_1280.jpg");
+        put("Compresor de aire", "https://cdn.pixabay.com/photo/2016/05/11/10/08/compressor-1378332_1280.jpg");
+        put("Sierra circular", "https://cdn.pixabay.com/photo/2019/11/14/17/30/skilsaw-5166-66mm-1250w-4623181_1280.jpg");
+        put("Bomba de agua", "https://cdn.pixabay.com/photo/2020/01/23/11/55/pump-pumping-station-station-4784420_1280.jpg");
+        put("Carretilla", "https://cdn.pixabay.com/photo/2019/11/05/19/16/wheelbarrows-wheelbarrow-earth-4569341_1280.jpg");
+        put("Manguera de jardín", "https://cdn.pixabay.com/photo/2017/07/12/18/40/hose-tube-management-garden-hose-2498377_1280.jpg");
+        put("Lijadora orbital", "https://cdn.pixabay.com/photo/2021/04/22/13/58/wood-work-carpenter-sanding-machine-6195451_1280.jpg");
     }};
 
     private final UsuarioRepository usuarioRepository;
