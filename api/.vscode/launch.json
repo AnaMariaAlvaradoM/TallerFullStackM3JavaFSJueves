@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "LlaveMaestraApplication",
+            "request": "launch",
+            "mainClass": "com.devsenior.llavemaestra.LlaveMaestraApplication",
+            "projectName": "llave-maestra-api"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-LlaveMaestraApplication<llave-maestra-api>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
