@@ -7,7 +7,7 @@
 
 .login-tarjeta {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   padding: var(--espacio-lg) var(--espacio-md);
 }
 
@@ -23,4 +23,63 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacio-sm);
+}
+
+.login-registro {
+  margin-top: var(--espacio-sm);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.usuarios-demo {
+  margin-top: var(--espacio-md);
+  padding-top: var(--espacio-sm);
+  border-top: 1px solid var(--borde);
+  font-size: var(--texto-sm);
+}
+
+.demo-titulo {
+  font-weight: 700;
+  margin-bottom: var(--espacio-xs);
+}
+
+.demo-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-usuario {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  background: var(--fondo);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transicion);
+}
+
+.demo-usuario:hover {
+  border-color: var(--naranja);
+}
+
+.demo-email {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.demo-clave {
+  margin-top: var(--espacio-xs);
+}
+
+.demo-nota {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: var(--texto-xs);
 }

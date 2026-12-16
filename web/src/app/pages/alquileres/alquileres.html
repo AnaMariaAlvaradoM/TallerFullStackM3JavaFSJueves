@@ -21,8 +21,6 @@
     <p>Cargando alquileres...</p>
   } @else if (error()) {
     <p class="error">{{ error() }}</p>
-  } @else if (alquileres().length === 0) {
-    <p class="sin-alquileres" data-testid="sin-alquileres">No hay alquileres con este filtro</p>
   } @else {
     <div class="alquileres-lista">
       @for (alquiler of alquileres(); track alquiler.id) {
@@ -32,8 +30,8 @@
           <p><strong>Fecha inicio:</strong> {{ alquiler.fechaInicio }}</p>
           <p><strong>Fecha fin:</strong> {{ alquiler.fechaFin }}</p>
           <p><strong>Días:</strong> {{ alquiler.dias }}</p>
-          <p><strong>Valor total:</strong> $ {{ pesos(alquiler.valorTotal) }}</p>
-          <p><strong>Depósito:</strong> $ {{ pesos(alquiler.deposito) }}</p>
+          <p><strong>Valor total:</strong> {{ pesos(alquiler.valorTotal) }}</p>
+          <p><strong>Depósito:</strong> {{ pesos(alquiler.deposito) }}</p>
           <p>
             <strong>Estado:</strong>
             <span class="estado" data-testid="estado-alquiler">{{ alquiler.estado }}</span>
@@ -42,6 +40,7 @@
           <div class="acciones">
             @if (puedeEntregar(alquiler)) {
               <button
+                type="button"
                 class="btn btn-entregar"
                 data-testid="boton-entregar"
                 (click)="entregar(alquiler)"
@@ -51,6 +50,7 @@
             }
             @if (puedeDevolver(alquiler)) {
               <button
+                type="button"
                 class="btn btn-devolver"
                 data-testid="boton-devolver"
                 (click)="devolver(alquiler)"
@@ -60,6 +60,8 @@
             }
           </div>
         </div>
+      } @empty {
+        <p class="sin-alquileres" data-testid="sin-alquileres">No hay alquileres con este filtro</p>
       }
     </div>
   }

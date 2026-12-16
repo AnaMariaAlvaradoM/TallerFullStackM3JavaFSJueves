@@ -1,14 +1,13 @@
-import { Component, inject, signal } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { pesos } from '../../core/formato';
-import { AlquileresService, Alquiler, EstadoAlquiler } from '../../services/alquileres.service';
+import { Alquiler, AlquileresService } from '../../services/alquileres.service';
 
 @Component({
-  selector: 'app-alquileres-admin',
-  templateUrl: './alquileres-admin.html',
-  styleUrl: './alquileres-admin.css',
+  selector: 'app-alquileres',
+  templateUrl: './alquileres.html',
+  styleUrl: './alquileres.css',
 })
-export class AlquileresAdmin implements OnInit {
+export class Alquileres implements OnInit {
   protected readonly servicio = inject(AlquileresService);
   protected readonly pesos = pesos;
 
@@ -23,7 +22,8 @@ export class AlquileresAdmin implements OnInit {
   }
 
   protected cargarTodos(): void {
-    this.servicio.cargarTodos(this.filtroEstado());
+    const estado = this.filtroEstado();
+    this.servicio.cargarTodos(estado || undefined);
   }
 
   protected onFiltroChange(event: Event): void {

@@ -5,6 +5,15 @@
 
       <nav class="menu">
         <a
+          *appSiPuede="'REPORTES_VER'"
+          class="enlace"
+          routerLink="/panel"
+          routerLinkActive="activo"
+          data-testid="menu-panel"
+        >
+          Panel
+        </a>
+        <a
           *appSiPuede="'HERRAMIENTAS_VER'"
           class="enlace"
           routerLink="/herramientas"
@@ -21,6 +30,15 @@
           data-testid="menu-mis-alquileres"
         >
           Mis Alquileres
+        </a>
+        <a
+          *appSiPuede="'ALQUILERES_VER_TODOS'"
+          class="enlace"
+          routerLink="/alquileres"
+          routerLinkActive="activo"
+          data-testid="menu-alquileres"
+        >
+          Alquileres
         </a>
         <a
           *appSiPuede="'CLIENTES_GESTIONAR'"

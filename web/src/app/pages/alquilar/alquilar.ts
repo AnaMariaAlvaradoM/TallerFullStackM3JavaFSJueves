@@ -1,10 +1,18 @@
-import { Component, inject, input, signal, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { mensajeDeError } from '../../core/errores';
 import { pesos } from '../../core/formato';
-import { validarAlquiler, calcularDias } from '../../core/validaciones';
-import { HerramientasService, Herramienta } from '../../services/herramientas.service';
+import { calcularDias, validarAlquiler } from '../../core/validaciones';
 import { AlquileresService, CrearAlquilerRequest } from '../../services/alquileres.service';
+import { Herramienta, HerramientasService } from '../../services/herramientas.service';
+
+function hoyLocal(): string {
+  const fecha = new Date();
+  const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+  const dia = String(fecha.getDate()).padStart(2, '0');
+  return `${fecha.getFullYear()}-${mes}-${dia}`;
+}
 
 @Component({
   selector: 'app-alquilar',
@@ -12,7 +20,7 @@ import { AlquileresService, CrearAlquilerRequest } from '../../services/alquiler
   templateUrl: './alquilar.html',
   styleUrl: './alquilar.css',
 })
-export class Alquilar {
+export class Alquilar implements OnInit {
   protected readonly id = input.required<string>();
   protected readonly router = inject(Router);
   protected readonly herramientasService = inject(HerramientasService);
@@ -24,6 +32,7 @@ export class Alquilar {
 
   protected readonly herramienta = signal<Herramienta | null>(null);
   protected readonly cargando = signal(false);
+  protected readonly errorCarga = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly erroresFormulario = signal<string[]>([]);
   protected readonly resumenValor = signal<string>('');
@@ -38,7 +47,7 @@ export class Alquilar {
         this.cargando.set(false);
       },
       error: (err) => {
-        this.error.set('No se pudo cargar la herramienta');
+        this.errorCarga.set(mensajeDeError(err));
         this.cargando.set(false);
       },
     });
@@ -53,7 +62,7 @@ export class Alquilar {
       const herramienta = this.herramienta();
       if (herramienta && dias > 0) {
         const valorTotal = dias * herramienta.precioDia;
-        this.resumenValor.set(`${dias} días · $ ${this.pesos(valorTotal)}`);
+        this.resumenValor.set(`${dias} días · ${this.pesos(valorTotal)}`);
       } else {
         this.resumenValor.set('');
       }
@@ -67,11 +76,10 @@ export class Alquilar {
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
 
-    const fechaInicio = formData.get('fechaInicio') as string;
-    const fechaFin = formData.get('fechaFin') as string;
+    const fechaInicio = (formData.get('fechaInicio') as string) ?? '';
+    const fechaFin = (formData.get('fechaFin') as string) ?? '';
 
-    const hoy = new Date().toISOString().split('T')[0];
-    const errores = validarAlquiler({ fechaInicio, fechaFin }, hoy);
+    const errores = validarAlquiler({ fechaInicio, fechaFin }, hoyLocal());
 
     if (errores.length > 0) {
       this.erroresFormulario.set(errores);
@@ -80,6 +88,7 @@ export class Alquilar {
     }
 
     this.erroresFormulario.set([]);
+    this.error.set(null);
 
     const idNum = parseInt(this.id(), 10);
     const datos: CrearAlquilerRequest = {
@@ -90,11 +99,10 @@ export class Alquilar {
 
     this.alquileresService.crear(datos).subscribe({
       next: () => {
-        this.router.navigate(['/mis-alquileres']);
+        void this.router.navigateByUrl('/mis-alquileres');
       },
-      error: (err: any) => {
-        const mensaje = err.error?.mensaje || err.message || 'Error al crear el alquiler';
-        this.error.set(mensaje);
+      error: (err) => {
+        this.error.set(mensajeDeError(err));
       },
     });
   }

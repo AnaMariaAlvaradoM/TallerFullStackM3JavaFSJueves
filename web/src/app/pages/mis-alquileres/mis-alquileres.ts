@@ -1,7 +1,13 @@
-import { Component, inject, signal } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { pesos } from '../../core/formato';
-import { AlquileresService, Alquiler, EstadoAlquiler } from '../../services/alquileres.service';
+import { Alquiler, AlquileresService } from '../../services/alquileres.service';
+
+function hoyLocal(): string {
+  const fecha = new Date();
+  const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+  const dia = String(fecha.getDate()).padStart(2, '0');
+  return `${fecha.getFullYear()}-${mes}-${dia}`;
+}
 
 @Component({
   selector: 'app-mis-alquileres',
@@ -26,13 +32,7 @@ export class MisAlquileres implements OnInit {
     if (alquiler.estado !== 'RESERVADO') {
       return false;
     }
-
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const fechaInicio = new Date(alquiler.fechaInicio);
-    fechaInicio.setHours(0, 0, 0, 0);
-
-    return fechaInicio > hoy;
+    return alquiler.fechaInicio > hoyLocal();
   }
 
   protected iniciarCancelacion(id: number): void {

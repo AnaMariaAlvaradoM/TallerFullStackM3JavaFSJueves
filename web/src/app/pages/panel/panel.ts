@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { mensajeDeError } from '../../core/errores';
 import { pesos } from '../../core/formato';
-import { ReportsService } from '../../services/reports.service';
+import { ReportesService, Resumen } from '../../services/reportes.service';
 
 @Component({
   selector: 'app-panel',
@@ -9,14 +9,24 @@ import { ReportsService } from '../../services/reports.service';
   styleUrl: './panel.css',
 })
 export class Panel implements OnInit {
-  protected readonly servicio = inject(ReportsService);
+  private readonly servicio = inject(ReportesService);
   protected readonly pesos = pesos;
 
-  protected readonly resumen = this.servicio.resumen;
-  protected readonly cargando = this.servicio.cargando;
-  protected readonly error = this.servicio.error;
+  protected readonly resumen = signal<Resumen | null>(null);
+  protected readonly cargando = signal(false);
+  protected readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.servicio.cargarResumen();
+    this.cargando.set(true);
+    this.servicio.resumen().subscribe({
+      next: (datos) => {
+        this.resumen.set(datos);
+        this.cargando.set(false);
+      },
+      error: (err) => {
+        this.error.set(mensajeDeError(err));
+        this.cargando.set(false);
+      },
+    });
   }
 }

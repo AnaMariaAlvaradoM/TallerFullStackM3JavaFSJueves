@@ -43,5 +43,36 @@
         {{ auth.cargando() ? 'Ingresando...' : 'Entrar' }}
       </button>
     </form>
+
+    <p class="login-registro">
+      ¿No tienes cuenta?
+      <a routerLink="/registro" data-testid="enlace-registro">Regístrate</a>
+    </p>
+
+    <div class="usuarios-demo">
+      <p class="demo-titulo">Usuarios disponibles (clic para rellenar):</p>
+      <ul class="demo-lista">
+        @for (u of usuariosDisponibles; track u.email) {
+          <li>
+            <button type="button" class="demo-usuario" (click)="usarCuenta(u.email)">
+              <span class="demo-email">{{ u.email }}</span>
+              <span class="chip" [class.chip-acero]="u.rol === 'ADMIN'" [class.chip-neutro]="u.rol !== 'ADMIN'">
+                Rol: {{ u.rol }}
+              </span>
+              @if (u.bloqueado) {
+                <span class="chip chip-peligro">Bloqueado</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+      <p class="demo-clave">
+        Contraseña para todos: <code>llave123</code>
+      </p>
+      <p class="demo-nota">
+        Se crean automáticamente al iniciar el backend; también puedes crear una cuenta nueva en
+        <strong>Regístrate</strong>.
+      </p>
+    </div>
   </div>
 </section>

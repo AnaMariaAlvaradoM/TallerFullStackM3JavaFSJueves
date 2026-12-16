@@ -5,28 +5,16 @@
     <p>Cargando alquileres...</p>
   } @else if (error()) {
     <p class="error">{{ error() }}</p>
-  } @else if (alquileres().length === 0) {
-    <p class="sin-alquileres" data-testid="sin-alquileres">No tienes alquileres activos</p>
   } @else {
     <div class="alquileres-lista">
       @for (alquiler of alquileres(); track alquiler.id) {
         <div class="alquiler" data-testid="alquiler">
           <h2>{{ alquiler.herramientaNombre }}</h2>
-          <p>
-            <strong>Fecha inicio:</strong> {{ alquiler.fechaInicio }}
-          </p>
-          <p>
-            <strong>Fecha fin:</strong> {{ alquiler.fechaFin }}
-          </p>
-          <p>
-            <strong>Días:</strong> {{ alquiler.dias }}
-          </p>
-          <p>
-            <strong>Valor total:</strong> $ {{ pesos(alquiler.valorTotal) }}
-          </p>
-          <p>
-            <strong>Depósito:</strong> $ {{ pesos(alquiler.deposito) }}
-          </p>
+          <p><strong>Fecha inicio:</strong> {{ alquiler.fechaInicio }}</p>
+          <p><strong>Fecha fin:</strong> {{ alquiler.fechaFin }}</p>
+          <p><strong>Días:</strong> {{ alquiler.dias }}</p>
+          <p><strong>Valor total:</strong> {{ pesos(alquiler.valorTotal) }}</p>
+          <p><strong>Depósito:</strong> {{ pesos(alquiler.deposito) }}</p>
           <p>
             <strong>Estado:</strong>
             <span class="estado" data-testid="estado-alquiler">{{ alquiler.estado }}</span>
@@ -34,13 +22,20 @@
 
           @if (puedeCancelar(alquiler)) {
             @if (alquilerACancelar() === alquiler.id) {
-              <div class="confirmacion" data-testid="confirmar-cancelacion">
+              <div class="confirmacion">
                 <p>¿Estás seguro de que quieres cancelar este alquiler?</p>
-                <button (click)="confirmarCancelacion()">Sí, cancelar</button>
-                <button (click)="cancelarConfirmacion()">No, volver</button>
+                <button
+                  type="button"
+                  data-testid="confirmar-cancelacion"
+                  (click)="confirmarCancelacion()"
+                >
+                  Sí, cancelar
+                </button>
+                <button type="button" (click)="cancelarConfirmacion()">No, volver</button>
               </div>
             } @else {
               <button
+                type="button"
                 class="boton-cancelar"
                 data-testid="boton-cancelar"
                 (click)="iniciarCancelacion(alquiler.id)"
@@ -50,6 +45,8 @@
             }
           }
         </div>
+      } @empty {
+        <p class="sin-alquileres" data-testid="sin-alquileres">No tienes alquileres registrados</p>
       }
     </div>
   }

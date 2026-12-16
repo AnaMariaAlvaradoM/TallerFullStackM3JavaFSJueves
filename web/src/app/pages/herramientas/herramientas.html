@@ -4,6 +4,14 @@
       <h1 class="titulo-pagina">Catálogo de herramientas</h1>
       <p class="subtitulo">Equipos disponibles para alquiler en Cajicá.</p>
     </div>
+    <a
+      *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
+      class="btn btn-acento"
+      routerLink="/herramientas/nueva"
+      data-testid="boton-nueva-herramienta"
+    >
+      Nueva herramienta
+    </a>
   </header>
 
   @if (servicio.error()) {
@@ -29,7 +37,7 @@
           data-testid="herramienta"
         >
           @if (h.imagenUrl) {
-            <img class="herramienta-imagen" [src]="h.imagenUrl" [alt]="h.nombre" />
+            <img class="herramienta-imagen" [src]="h.imagenUrl" [alt]="h.nombre" loading="lazy" />
           }
 
           <div class="herramienta-cuerpo">
@@ -72,6 +80,14 @@
                   Alquilar
                 </a>
               }
+              <a
+                *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
+                class="btn btn-sm btn-secundario"
+                [routerLink]="['/herramientas', h.id, 'editar']"
+                data-testid="boton-editar"
+              >
+                Editar
+              </a>
               <button
                 *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
                 type="button"

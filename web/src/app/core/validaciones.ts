@@ -62,11 +62,11 @@ export function validarCuenta(
 ): string[] {
   const errores: string[] = [];
 
-  if (!datos.nombre || datos.nombre.trim().isEmpty) {
+  if (!datos.nombre || datos.nombre.trim().length === 0) {
     errores.push('El nombre es obligatorio');
   }
 
-  if (!datos.email || datos.email.trim().isEmpty) {
+  if (!datos.email || datos.email.trim().length === 0) {
     errores.push('El email es obligatorio');
   } else if (!datos.email.includes('@') || !datos.email.includes('.')) {
     errores.push('El email no tiene un formato válido');

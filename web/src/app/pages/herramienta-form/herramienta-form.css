@@ -1,0 +1,28 @@
+.herramienta-form-contenedor {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.form-esqueleto {
+  height: 360px;
+}
+
+.herramienta-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  padding: var(--espacio-md);
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--espacio-sm);
+}
+
+.acciones-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-xs);
+}

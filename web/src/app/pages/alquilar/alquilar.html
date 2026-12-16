@@ -1,12 +1,12 @@
 <div class="alquilar-container">
   @if (cargando()) {
     <p>Cargando herramienta...</p>
-  } @else if (error()) {
-    <p class="error">{{ error() }}</p>
+  } @else if (errorCarga()) {
+    <p class="error">{{ errorCarga() }}</p>
   } @else if (herramienta()) {
     <h1 data-testid="nombre-herramienta">{{ herramienta()?.nombre }}</h1>
 
-    <form (submit)="onSubmit($event)">
+    <form (submit)="onSubmit($event)" (input)="actualizarResumen()">
       <div class="form-group">
         <label for="fechaInicio">Fecha de inicio:</label>
         <input
@@ -15,7 +15,6 @@
           id="fechaInicio"
           name="fechaInicio"
           required
-          (input)="actualizarResumen()"
         />
       </div>
 
@@ -27,7 +26,6 @@
           id="fechaFin"
           name="fechaFin"
           required
-          (input)="actualizarResumen()"
         />
       </div>
 
@@ -37,8 +35,8 @@
 
       @if (erroresFormulario().length > 0) {
         <ul class="errores" data-testid="errores-formulario">
-          @for (error of erroresFormulario(); track error) {
-            <li>{{ error }}</li>
+          @for (err of erroresFormulario(); track err) {
+            <li>{{ err }}</li>
           }
         </ul>
       }

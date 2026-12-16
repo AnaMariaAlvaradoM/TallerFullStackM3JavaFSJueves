@@ -20,8 +20,9 @@ export class HerramientaForm {
   protected readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
-    if (this.id()) {
-      const idNum = parseInt(this.id(), 10);
+    const idActual = this.id();
+    if (idActual) {
+      const idNum = parseInt(idActual, 10);
       this.cargando.set(true);
 
       this.herramientasService.obtener(idNum).subscribe({
@@ -54,8 +55,9 @@ export class HerramientaForm {
 
     this.error.set(null);
 
-    if (this.id()) {
-      const idNum = parseInt(this.id(), 10);
+    const idActual = this.id();
+    if (idActual) {
+      const idNum = parseInt(idActual, 10);
       this.herramientasService.actualizar(idNum, datos).subscribe({
         next: () => {
           this.router.navigate(['/herramientas']);
