@@ -1,0 +1,75 @@
+.rejilla-herramientas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacio-md);
+}
+
+.tarjeta-esqueleto {
+  height: 320px;
+}
+
+.herramienta-tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.herramienta-tarjeta.retirada {
+  opacity: 0.72;
+}
+
+.herramienta-imagen {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: var(--neutro-claro);
+}
+
+.herramienta-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-sm);
+}
+
+.herramienta-etiquetas {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-xs);
+}
+
+.herramienta-nombre {
+  font-size: var(--texto-lg);
+}
+
+.herramienta-descripcion {
+  color: var(--texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.herramienta-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-xs);
+  margin-top: auto;
+  padding-top: var(--espacio-xs);
+  border-top: 1px solid var(--borde);
+  font-size: var(--texto-sm);
+}
+
+.dato-etiqueta {
+  display: block;
+  color: var(--texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.dato-precio {
+  color: var(--naranja-oscura);
+}
+
+.herramienta-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--espacio-xs);
+}

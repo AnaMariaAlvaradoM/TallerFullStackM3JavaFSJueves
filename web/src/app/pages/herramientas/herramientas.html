@@ -1,0 +1,108 @@
+<section>
+  <header class="encabezado-pagina">
+    <div>
+      <h1 class="titulo-pagina">Catálogo de herramientas</h1>
+      <p class="subtitulo">Equipos disponibles para alquiler en Cajicá.</p>
+    </div>
+    <a
+      *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
+      class="btn btn-acento"
+      routerLink="/herramientas/nueva"
+      data-testid="boton-nueva-herramienta"
+    >
+      Nueva herramienta
+    </a>
+  </header>
+
+  @if (servicio.error()) {
+    <p class="alerta alerta-error">{{ servicio.error() }}</p>
+  }
+
+  @if (servicio.cargando()) {
+    <div class="rejilla-herramientas">
+      <div class="esqueleto tarjeta-esqueleto"></div>
+      <div class="esqueleto tarjeta-esqueleto"></div>
+      <div class="esqueleto tarjeta-esqueleto"></div>
+    </div>
+  } @else if (servicio.herramientas().length === 0) {
+    <div class="estado-vacio">
+      <p>No hay herramientas disponibles en este momento.</p>
+    </div>
+  } @else {
+    <div class="rejilla-herramientas">
+      @for (h of servicio.herramientas(); track h.id) {
+        <article
+          class="tarjeta herramienta-tarjeta"
+          [class.retirada]="!h.activa"
+          data-testid="herramienta"
+        >
+          @if (h.imagenUrl) {
+            <img class="herramienta-imagen" [src]="h.imagenUrl" [alt]="h.nombre" loading="lazy" />
+          }
+
+          <div class="herramienta-cuerpo">
+            <div class="herramienta-etiquetas">
+              <span class="chip chip-naranja">{{ h.categoria }}</span>
+              <span class="chip" [class.chip-exito]="h.activa" [class.chip-neutro]="!h.activa">
+                {{ h.activa ? 'Activa' : 'Retirada' }}
+              </span>
+            </div>
+
+            <h2 class="herramienta-nombre" data-testid="nombre-herramienta">{{ h.nombre }}</h2>
+
+            @if (h.descripcion) {
+              <p class="herramienta-descripcion">{{ h.descripcion }}</p>
+            }
+
+            <div class="herramienta-datos">
+              <div>
+                <span class="dato-etiqueta">Tarifa diaria</span>
+                <strong class="dato-precio" data-testid="precio-dia">{{ pesos(h.precioDia) }}</strong>
+              </div>
+              <div>
+                <span class="dato-etiqueta">Depósito</span>
+                <strong>{{ pesos(h.deposito) }}</strong>
+              </div>
+              <div>
+                <span class="dato-etiqueta">Unidades</span>
+                <strong>{{ h.unidades }}</strong>
+              </div>
+            </div>
+
+            <div class="herramienta-acciones">
+              @if (h.activa) {
+                <a
+                  *appSiPuede="'ALQUILERES_CREAR'"
+                  class="btn btn-sm btn-principal"
+                  routerLink="/herramientas/{{ h.id }}/alquilar"
+                  data-testid="boton-alquilar"
+                >
+                  Alquilar
+                </a>
+              }
+              <a
+                *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
+                class="btn btn-sm btn-secundario"
+                [routerLink]="['/herramientas', h.id, 'editar']"
+                data-testid="boton-editar"
+              >
+                Editar
+              </a>
+              <button
+                *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
+                type="button"
+                class="btn btn-sm"
+                [class.btn-peligro]="h.activa"
+                [class.btn-secundario]="!h.activa"
+                data-testid="boton-estado"
+                (click)="cambiarEstado(h)"
+              >
+                {{ h.activa ? 'Retirar' : 'Volver a ofrecer' }}
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

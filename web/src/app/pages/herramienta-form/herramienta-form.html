@@ -1,0 +1,104 @@
+<section class="herramienta-form-contenedor">
+  <header class="encabezado-pagina">
+    <div>
+      <h1 class="titulo-pagina">
+        {{ id() ? 'Editar herramienta' : 'Nueva herramienta' }}
+      </h1>
+      <p class="subtitulo">
+        Completa los datos de la herramienta para el catálogo de Llave Maestra.
+      </p>
+    </div>
+  </header>
+
+  @if (cargando()) {
+    <div class="esqueleto form-esqueleto"></div>
+  } @else {
+    <form class="tarjeta herramienta-form" (submit)="onSubmit($event)">
+      @if (error()) {
+        <p class="alerta alerta-error" data-testid="error-herramienta">{{ error() }}</p>
+      }
+
+      <label class="campo">
+        <span>Nombre</span>
+        <input
+          type="text"
+          name="nombre"
+          [value]="herramienta()?.nombre ?? ''"
+          required
+          placeholder="Ej: Taladro percutor"
+        />
+      </label>
+
+      <label class="campo">
+        <span>Categoría</span>
+        <select name="categoria" [value]="herramienta()?.categoria ?? 'ELECTRICA'" required>
+          <option value="ELECTRICA" [selected]="herramienta()?.categoria === 'ELECTRICA'">Eléctrica</option>
+          <option value="CONSTRUCCION" [selected]="herramienta()?.categoria === 'CONSTRUCCION'">Construcción</option>
+          <option value="JARDIN" [selected]="herramienta()?.categoria === 'JARDIN'">Jardín</option>
+          <option value="MEDICION" [selected]="herramienta()?.categoria === 'MEDICION'">Medición</option>
+        </select>
+      </label>
+
+      <div class="fila-campos">
+        <label class="campo">
+          <span>Precio por día</span>
+          <input
+            type="number"
+            name="precioDia"
+            [value]="herramienta()?.precioDia ?? ''"
+            min="1"
+            required
+          />
+        </label>
+
+        <label class="campo">
+          <span>Depósito</span>
+          <input
+            type="number"
+            name="deposito"
+            [value]="herramienta()?.deposito ?? ''"
+            min="0"
+            required
+          />
+        </label>
+
+        <label class="campo">
+          <span>Unidades</span>
+          <input
+            type="number"
+            name="unidades"
+            [value]="herramienta()?.unidades ?? ''"
+            min="1"
+            required
+          />
+        </label>
+      </div>
+
+      <label class="campo">
+        <span>Descripción</span>
+        <input
+          type="text"
+          name="descripcion"
+          [value]="herramienta()?.descripcion ?? ''"
+          placeholder="Descripción breve de la herramienta"
+        />
+      </label>
+
+      <label class="campo">
+        <span>URL de imagen</span>
+        <input
+          type="text"
+          name="imagenUrl"
+          [value]="herramienta()?.imagenUrl ?? ''"
+          placeholder="/herramientas/taladro.jpg o https://..."
+        />
+      </label>
+
+      <div class="acciones-form">
+        <button type="submit" class="btn btn-acento">
+          {{ id() ? 'Guardar cambios' : 'Crear herramienta' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

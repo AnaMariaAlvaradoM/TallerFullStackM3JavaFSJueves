@@ -1,0 +1,53 @@
+<div class="mis-alquileres-container">
+  <h1>Mis Alquileres</h1>
+
+  @if (cargando()) {
+    <p>Cargando alquileres...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="alquileres-lista">
+      @for (alquiler of alquileres(); track alquiler.id) {
+        <div class="alquiler" data-testid="alquiler">
+          <h2>{{ alquiler.herramientaNombre }}</h2>
+          <p><strong>Fecha inicio:</strong> {{ alquiler.fechaInicio }}</p>
+          <p><strong>Fecha fin:</strong> {{ alquiler.fechaFin }}</p>
+          <p><strong>Días:</strong> {{ alquiler.dias }}</p>
+          <p><strong>Valor total:</strong> {{ pesos(alquiler.valorTotal) }}</p>
+          <p><strong>Depósito:</strong> {{ pesos(alquiler.deposito) }}</p>
+          <p>
+            <strong>Estado:</strong>
+            <span class="estado" data-testid="estado-alquiler">{{ alquiler.estado }}</span>
+          </p>
+
+          @if (puedeCancelar(alquiler)) {
+            @if (alquilerACancelar() === alquiler.id) {
+              <div class="confirmacion">
+                <p>¿Estás seguro de que quieres cancelar este alquiler?</p>
+                <button
+                  type="button"
+                  data-testid="confirmar-cancelacion"
+                  (click)="confirmarCancelacion()"
+                >
+                  Sí, cancelar
+                </button>
+                <button type="button" (click)="cancelarConfirmacion()">No, volver</button>
+              </div>
+            } @else {
+              <button
+                type="button"
+                class="boton-cancelar"
+                data-testid="boton-cancelar"
+                (click)="iniciarCancelacion(alquiler.id)"
+              >
+                Cancelar
+              </button>
+            }
+          }
+        </div>
+      } @empty {
+        <p class="sin-alquileres" data-testid="sin-alquileres">No tienes alquileres registrados</p>
+      }
+    </div>
+  }
+</div>

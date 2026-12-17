@@ -1,0 +1,104 @@
+.mis-alquileres-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+}
+
+.sin-alquileres {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  margin: 2rem 0;
+}
+
+.alquileres-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.alquiler {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+}
+
+.alquiler h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #1976d2;
+}
+
+.alquiler p {
+  margin: 0.5rem 0;
+}
+
+.estado {
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.boton-cancelar {
+  background-color: #f44336;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.boton-cancelar:hover {
+  background-color: #d32f2f;
+}
+
+.confirmacion {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #fff3e0;
+  border-left: 4px solid #ff9800;
+  border-radius: 4px;
+}
+
+.confirmacion p {
+  margin-bottom: 1rem;
+}
+
+.confirmacion button {
+  margin-right: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.confirmacion button:first-child {
+  background-color: #f44336;
+  color: white;
+}
+
+.confirmacion button:first-child:hover {
+  background-color: #d32f2f;
+}
+
+.confirmacion button:last-child {
+  background-color: #757575;
+  color: white;
+}
+
+.confirmacion button:last-child:hover {
+  background-color: #616161;
+}
+
+.error {
+  color: #c62828;
+  margin: 1rem 0;
+}

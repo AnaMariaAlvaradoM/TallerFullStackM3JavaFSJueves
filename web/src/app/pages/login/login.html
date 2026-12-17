@@ -1,0 +1,78 @@
+<section class="login-contenedor">
+  <div class="tarjeta login-tarjeta">
+    <div class="login-cabecera">
+      <span class="chip chip-naranja">Llave Maestra</span>
+      <h1 class="titulo-pagina">Iniciar sesión</h1>
+      <p class="subtitulo">Ingresa con tu cuenta para ver el catálogo y gestionar alquileres.</p>
+    </div>
+
+    @if (auth.error()) {
+      <p class="alerta alerta-error" data-testid="error-login">{{ auth.error() }}</p>
+    }
+
+    <form class="login-formulario" (ngSubmit)="enviar()">
+      <label class="campo">
+        <span>Correo electrónico</span>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="usuario@llavemaestra.co"
+          required
+          autocomplete="email"
+        />
+      </label>
+
+      <label class="campo">
+        <span>Contraseña</span>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          required
+          autocomplete="current-password"
+        />
+      </label>
+
+      <button
+        type="submit"
+        class="btn btn-acento btn-bloque"
+        [disabled]="auth.cargando()"
+      >
+        {{ auth.cargando() ? 'Ingresando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="login-registro">
+      ¿No tienes cuenta?
+      <a routerLink="/registro" data-testid="enlace-registro">Regístrate</a>
+    </p>
+
+    <div class="usuarios-demo">
+      <p class="demo-titulo">Usuarios disponibles (clic para rellenar):</p>
+      <ul class="demo-lista">
+        @for (u of usuariosDisponibles; track u.email) {
+          <li>
+            <button type="button" class="demo-usuario" (click)="usarCuenta(u.email)">
+              <span class="demo-email">{{ u.email }}</span>
+              <span class="chip" [class.chip-acero]="u.rol === 'ADMIN'" [class.chip-neutro]="u.rol !== 'ADMIN'">
+                Rol: {{ u.rol }}
+              </span>
+              @if (u.bloqueado) {
+                <span class="chip chip-peligro">Bloqueado</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+      <p class="demo-clave">
+        Contraseña para todos: <code>llave123</code>
+      </p>
+      <p class="demo-nota">
+        Se crean automáticamente al iniciar el backend; también puedes crear una cuenta nueva en
+        <strong>Regístrate</strong>.
+      </p>
+    </div>
+  </div>
+</section>

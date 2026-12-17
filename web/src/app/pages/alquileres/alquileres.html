@@ -1,0 +1,68 @@
+<div class="alquileres-admin-container">
+  <h1>Gestión de Alquileres</h1>
+
+  <div class="filtro-container">
+    <label for="filtro-estado">Filtrar por estado:</label>
+    <select
+      id="filtro-estado"
+      class="filtro-select"
+      data-testid="filtro-estado"
+      (change)="onFiltroChange($event)"
+    >
+      <option value="">Todos</option>
+      <option value="RESERVADO">Reservado</option>
+      <option value="ENTREGADO">Entregado</option>
+      <option value="DEVUELTO">Devuelto</option>
+      <option value="CANCELADO">Cancelado</option>
+    </select>
+  </div>
+
+  @if (cargando()) {
+    <p>Cargando alquileres...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="alquileres-lista">
+      @for (alquiler of alquileres(); track alquiler.id) {
+        <div class="alquiler" data-testid="alquiler">
+          <h3>{{ alquiler.herramientaNombre }}</h3>
+          <p><strong>Cliente:</strong> {{ alquiler.clienteNombre }}</p>
+          <p><strong>Fecha inicio:</strong> {{ alquiler.fechaInicio }}</p>
+          <p><strong>Fecha fin:</strong> {{ alquiler.fechaFin }}</p>
+          <p><strong>Días:</strong> {{ alquiler.dias }}</p>
+          <p><strong>Valor total:</strong> {{ pesos(alquiler.valorTotal) }}</p>
+          <p><strong>Depósito:</strong> {{ pesos(alquiler.deposito) }}</p>
+          <p>
+            <strong>Estado:</strong>
+            <span class="estado" data-testid="estado-alquiler">{{ alquiler.estado }}</span>
+          </p>
+
+          <div class="acciones">
+            @if (puedeEntregar(alquiler)) {
+              <button
+                type="button"
+                class="btn btn-entregar"
+                data-testid="boton-entregar"
+                (click)="entregar(alquiler)"
+              >
+                Entregar
+              </button>
+            }
+            @if (puedeDevolver(alquiler)) {
+              <button
+                type="button"
+                class="btn btn-devolver"
+                data-testid="boton-devolver"
+                (click)="devolver(alquiler)"
+              >
+                Recibir devolución
+              </button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="sin-alquileres" data-testid="sin-alquileres">No hay alquileres con este filtro</p>
+      }
+    </div>
+  }
+</div>

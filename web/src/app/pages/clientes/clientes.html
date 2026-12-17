@@ -1,0 +1,66 @@
+<section>
+  <header class="encabezado-pagina">
+    <div>
+      <h1 class="titulo-pagina">Clientes y cuentas</h1>
+      <p class="subtitulo">Administra quién puede ingresar al sistema y hacer alquileres.</p>
+    </div>
+  </header>
+
+  @if (servicio.error()) {
+    <p class="alerta alerta-error">{{ servicio.error() }}</p>
+  }
+
+  @if (servicio.cargando()) {
+    <div class="esqueleto tabla-esqueleto"></div>
+  } @else if (servicio.usuarios().length === 0) {
+    <div class="estado-vacio">
+      <p>No hay cuentas registradas.</p>
+    </div>
+  } @else {
+    <div class="tarjeta tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of servicio.usuarios(); track u.id) {
+            <tr data-testid="cliente">
+              <td><strong>{{ u.nombre }}</strong></td>
+              <td>{{ u.email }}</td>
+              <td>
+                <span class="chip" [class.chip-acero]="u.rol === 'ADMIN'" [class.chip-neutro]="u.rol !== 'ADMIN'">
+                  {{ u.rol }}
+                </span>
+              </td>
+              <td>
+                <span class="chip" [class.chip-exito]="u.activo" [class.chip-peligro]="!u.activo">
+                  {{ u.activo ? 'Activo' : 'Bloqueado' }}
+                </span>
+              </td>
+              <td>
+                @if (u.email !== auth.email()) {
+                  <button
+                    type="button"
+                    class="btn btn-sm"
+                    [class.btn-peligro]="u.activo"
+                    [class.btn-secundario]="!u.activo"
+                    data-testid="boton-estado"
+                    (click)="cambiarEstado(u)"
+                  >
+                    {{ u.activo ? 'Bloquear' : 'Desbloquear' }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,49 @@
+<div class="panel-container">
+  <h1>Panel de Control</h1>
+
+  @if (cargando()) {
+    <p>Cargando datos...</p>
+  } @else if (error()) {
+    <p class="alerta alerta-error">{{ error() }}</p>
+  } @else if (resumen()) {
+    <div class="resumen-grid">
+      <div class="tarjeta">
+        <h2>Ingresos del mes</h2>
+        <p class="valor-grande" data-testid="ingresos-mes">{{ pesos(resumen()!.ingresosMes) }}</p>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Alquileres activos</h2>
+        <p class="valor-grande" data-testid="alquileres-activos">{{ resumen()!.alquileresActivos }}</p>
+      </div>
+    </div>
+
+    <div class="seccion">
+      <h2>Alquileres vencidos</h2>
+      <div class="vencidos-lista">
+        @for (vencido of resumen()!.vencidos; track vencido.id) {
+          <div class="vencido" data-testid="vencido">
+            <p><strong>Herramienta:</strong> {{ vencido.herramientaNombre }}</p>
+            <p><strong>Cliente:</strong> {{ vencido.clienteNombre }}</p>
+            <p><strong>Estado:</strong> {{ vencido.estado }}</p>
+            <p><strong>Fecha fin:</strong> {{ vencido.fechaFin }}</p>
+          </div>
+        } @empty {
+          <p class="sin-vencidos" data-testid="sin-vencidos">No hay alquileres vencidos</p>
+        }
+      </div>
+    </div>
+
+    <div class="seccion">
+      <h2>Herramientas más alquiladas</h2>
+      <div class="ranking-lista">
+        @for (item of resumen()!.masAlquiladas; track item.herramienta) {
+          <div class="ranking-item" data-testid="mas-alquilada">
+            <p><strong>{{ item.herramienta }}</strong></p>
+            <p>{{ item.alquileres }} alquileres</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

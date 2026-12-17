@@ -1,6 +1,71 @@
-<main class="bienvenida">
-  <h1 class="titulo-pagina">Llave Maestra</h1>
-  <p class="subtitulo">Taller del Módulo 3 · Abre fases/FASE-1.md para empezar.</p>
-</main>
+@if (auth.sesionActiva()) {
+  <header class="barra">
+    <div class="barra-contenido">
+      <a class="marca" routerLink="/herramientas">Llave Maestra</a>
 
-<router-outlet />
+      <nav class="menu">
+        <a
+          *appSiPuede="'REPORTES_VER'"
+          class="enlace"
+          routerLink="/panel"
+          routerLinkActive="activo"
+          data-testid="menu-panel"
+        >
+          Panel
+        </a>
+        <a
+          *appSiPuede="'HERRAMIENTAS_VER'"
+          class="enlace"
+          routerLink="/herramientas"
+          routerLinkActive="activo"
+          data-testid="menu-herramientas"
+        >
+          Herramientas
+        </a>
+        <a
+          *appSiPuede="'ALQUILERES_VER_PROPIOS'"
+          class="enlace"
+          routerLink="/mis-alquileres"
+          routerLinkActive="activo"
+          data-testid="menu-mis-alquileres"
+        >
+          Mis Alquileres
+        </a>
+        <a
+          *appSiPuede="'ALQUILERES_VER_TODOS'"
+          class="enlace"
+          routerLink="/alquileres"
+          routerLinkActive="activo"
+          data-testid="menu-alquileres"
+        >
+          Alquileres
+        </a>
+        <a
+          *appSiPuede="'CLIENTES_GESTIONAR'"
+          class="enlace"
+          routerLink="/clientes"
+          routerLinkActive="activo"
+          data-testid="menu-clientes"
+        >
+          Clientes
+        </a>
+      </nav>
+
+      <div class="usuario-barra">
+        <span class="nombre-usuario" data-testid="nombre-usuario">{{ auth.nombre() }}</span>
+        <button
+          type="button"
+          class="btn btn-secundario btn-sm"
+          data-testid="cerrar-sesion"
+          (click)="auth.cerrarSesion()"
+        >
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+}
+
+<main class="contenedor">
+  <router-outlet />
+</main>
